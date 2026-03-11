@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐴 ¡Fiesta Salvaje de Matthew 2 Años! - Spirit 🎈</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tu CSS personalizado -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- CSS para el carrusel -->
+    <style>
+        /* Estilos del carrusel */
+        .carousel-container {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .carousel-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInOut 0.5s ease-in-out;
+        }
+        
+        .carousel-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        @keyframes fadeInOut {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .dot-active {
+            background-color: #dc2626 !important;
+            transform: scale(1.3);
+        }
+        
+        .carousel-counter {
+            font-weight: 900;
+            background: linear-gradient(90deg, #f97316, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* ========== ANIMACIONES DE LLUVIA DE NÚMEROS Y GLOBOS ========== */
+        
+        /* Lluvia de números 2 */
+        @keyframes caer-numero {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .numero-lluvia {
+            position: fixed;
+            animation: caer-numero linear infinite;
+            pointer-events: none;
+            z-index: 5;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .numero-1 { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+        .numero-2 { left: 15%; animation-duration: 10s; animation-delay: 1s; }
+        .numero-3 { left: 25%; animation-duration: 9s; animation-delay: 2s; }
+        .numero-4 { left: 35%; animation-duration: 11s; animation-delay: 0.5s; }
+        .numero-5 { left: 45%; animation-duration: 8.5s; animation-delay: 1.5s; }
+        .numero-6 { left: 55%; animation-duration: 10.5s; animation-delay: 0.8s; }
+        .numero-7 { left: 65%; animation-duration: 9.5s; animation-delay: 2.2s; }
+        .numero-8 { left: 75%; animation-duration: 11.5s; animation-delay: 1.2s; }
+        .numero-9 { left: 85%; animation-duration: 8.8s; animation-delay: 1.8s; }
+        .numero-10 { left: 95%; animation-duration: 10.2s; animation-delay: 0.3s; }
+        
+        /* Flota de números 2 con colores de gradiente */
+        .numero-lluvia {
+            background: linear-gradient(135deg, #fbbf24, #f97316, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(2px 2px 4px rgba(255, 107, 107, 0.5));
+        }
+        
+        /* Globos flotantes */
+        @keyframes globo-flota {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .globo-decorativo {
+            position: fixed;
+            animation: globo-flota 8s ease-in infinite;
+            pointer-events: none;
+            z-index: 8;
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* Globos del lado izquierdo */
+        .globo-1 { left: 10px; bottom: -100px; animation-delay: 0s; }
+        .globo-2 { left: 40px; bottom: -150px; animation-delay: 1s; }
+        .globo-3 { left: 15px; bottom: -200px; animation-delay: 2s; }
+        .globo-4 { left: 50px; bottom: -250px; animation-delay: 0.5s; }
+        .globo-5 { left: 20px; bottom: -300px; animation-delay: 1.5s; }
+        
+        /* Globos del lado derecho */
+        .globo-6 { right: 10px; bottom: -120px; animation-delay: 0.3s; }
+        .globo-7 { right: 45px; bottom: -170px; animation-delay: 1.3s; }
+        .globo-8 { right: 18px; bottom: -220px; animation-delay: 2.3s; }
+        .globo-9 { right: 55px; bottom: -270px; animation-delay: 0.8s; }
+        .globo-10 { right: 25px; bottom: -320px; animation-delay: 1.8s; }
+        .globo-11 { left: 30px; bottom: -350px; animation-delay: 2.8s; }
+        .globo-12 { right: 35px; bottom: -350px; animation-delay: 3s; }
+        
+        /* Ocultar globos y números dentro de la tarjeta */
+        .invitation-card {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 relative overflow-x-hidden">
+    
+    <!-- Fondo animado con nubes y elementos del oeste -->
+    <div class="fixed inset-0 -z-10">
+        <!-- Cielo gradient animado -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-300 via-orange-200 to-amber-100 animate-sky"></div>
+        
+        <!-- Nubes animadas -->
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️</div>
+        <div class="cloud cloud-4">☁️</div>
+        
+        <!-- Soles y cactus decorativos -->
+        <div class="absolute top-5 right-5 text-6xl animate-spin-slow">🌵</div>
+        <div class="absolute bottom-5 left-5 text-7xl animate-bounce-slow">🌵</div>
+        
+        <!-- Huellas de caballo por todo el fondo -->
+        <div class="absolute top-20 left-10 text-4xl animate-walk">🐾</div>
+        <div class="absolute top-40 right-20 text-4xl animate-walk-delay">🐾</div>
+        <div class="absolute bottom-32 left-20 text-4xl animate-walk">🐾</div>
+        <div class="absolute bottom-20 right-32 text-4xl animate-walk-delay">🐾</div>
+    </div>
+    
+    <!-- 🎂 LLUVIA DE NÚMEROS 2 - DECORACIÓN ESPECTACULAR -->
+    <div class="numero-lluvia numero-1" style="font-size: 6rem; top: -100px;">2</div>
+    <div class="numero-lluvia numero-2" style="font-size: 7rem; top: -150px;">2</div>
+    <div class="numero-lluvia numero-3" style="font-size: 5.5rem; top: -120px;">2</div>
+    <div class="numero-lluvia numero-4" style="font-size: 6.5rem; top: -180px;">2</div>
+    <div class="numero-lluvia numero-5" style="font-size: 6rem; top: -140px;">2</div>
+    <div class="numero-lluvia numero-6" style="font-size: 7rem; top: -160px;">2</div>
+    <div class="numero-lluvia numero-7" style="font-size: 6rem; top: -130px;">2</div>
+    <div class="numero-lluvia numero-8" style="font-size: 5.5rem; top: -170px;">2</div>
+    <div class="numero-lluvia numero-9" style="font-size: 6.5rem; top: -110px;">2</div>
+    <div class="numero-lluvia numero-10" style="font-size: 6rem; top: -150px;">2</div>
+    
+    <!-- 🎈 GLOBOS FLOTANTES SUAVES A LOS LADOS - SUBIENDO DE ABAJO HACIA ARRIBA -->
+    <!-- Lado Izquierdo - Colores cálidos y suaves -->
+    <div class="globo-decorativo globo-1" style="color: #FDB813;">🎈</div>
+    <div class="globo-decorativo globo-2" style="color: #F5A623;">🎂</div>
+    <div class="globo-decorativo globo-3" style="color: #E8B884;">🎊</div>
+    <div class="globo-decorativo globo-4" style="color: #D4A574;">🎉</div>
+    <div class="globo-decorativo globo-5" style="color: #C19A3A;">🎁</div>
+    
+    <!-- Lado Derecho - Colores suaves complementarios -->
+    <div class="globo-decorativo globo-6" style="color: #FFD700;">⭐</div>
+    <div class="globo-decorativo globo-7" style="color: #FFB700;">✨</div>
+    <div class="globo-decorativo globo-8" style="color: #FF9500;">🎈</div>
+    <div class="globo-decorativo globo-9" style="color: #F59E0B;">💫</div>
+    <div class="globo-decorativo globo-10" style="color: #E8B884;">🎂</div>
+    <div class="globo-decorativo globo-11" style="color: #D4A76A;">🎊</div>
+    <div class="globo-decorativo globo-12" style="color: #C79A5C;">✨</div>
+
+    <!-- Contenedor principal con efecto 3D y animación de entrada -->
+    <div class="invitation-card relative max-w-4xl w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-400 animate-fade-in-up">
+        
+        <!-- Elementos decorativos 3D flotantes -->
+        <div class="absolute -top-8 -left-6 text-7xl animate-float-slow">🤠</div>
+        <div class="absolute -top-4 -right-4 text-7xl animate-float-delay">🐴</div>
+        <div class="absolute -bottom-6 -left-4 text-7xl animate-spin-slow">⭐</div>
+        <div class="absolute -bottom-4 -right-6 text-7xl animate-float">🎈</div>
+        
+        <!-- Cabecera con efecto glitter y animación -->
+        <div class="relative p-4 sm:p-8 text-center">
+            <!-- Banderines decorativos animados -->
+            <div class="flex justify-center gap-1 sm:gap-2 mb-4 animate-slide-down">
+                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-red-400 transform rotate-12 animate-wave"></div>
+                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-yellow-400 transform -rotate-12 animate-wave-delay"></div>
+                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-green-400 transform rotate-12 animate-wave"></div>
+                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-blue-400 transform -rotate-12 animate-wave-delay"></div>
+                <div class="w-8 h-8 sm:w-12 sm:h-12 bg-purple-400 transform rotate-12 animate-wave"></div>
+            </div>
+            
+            <!-- Título principal con animación bounce -->
+            <h1 class="text-5xl sm:text-7xl md:text-8xl font-black mb-4 animate-bounce-in">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 inline-block transform hover:scale-110 transition-transform">
+                     MATTHEW 
+                </span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 inline-block transform hover:scale-110 transition-transform">
+                    🎂 2 AÑOS 🎂
+                </span>
+            </h1>
+            
+            <!-- Subtítulo con Spirit animado -->
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <div class="text-5xl animate-gallop">🐎</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-amber-700 bg-amber-200 px-6 py-3 rounded-full inline-block shadow-lg animate-pulse-custom">
+                    ¡Fiesta Salvaje con SPIRIT!
+                </h2>
+                <div class="text-5xl animate-gallop-reverse">🐎</div>
+            </div>
+            
+            <!-- 🎬 GIF ANIMADO DE SPIRIT - SECCIÓN PREMIUM MUY LLAMATIVA -->
+            <div class="relative flex justify-center my-8 px-4">
+                <div class="relative inline-block w-full max-w-md">
+                    <!-- Fondo gradiente pulsante -->
+                    <div class="absolute -inset-4 bg-gradient-to-r from-yellow-300 via-red-400 to-yellow-300 rounded-full blur-2xl opacity-60 animate-pulse"></div>
+                    <div class="absolute -inset-2 bg-gradient-to-r from-orange-400 via-yellow-400 to-red-400 rounded-3xl blur-lg opacity-70 animate-pulse" style="animation-delay: 0.3s;"></div>
+                    
+                    <!-- Bordes animados -->
+                    <div class="absolute -inset-0 rounded-3xl border-4 border-transparent bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 animate-spin-slow" style="border-image: linear-gradient(90deg, #fbbf24, #f97316, #dc2626) 1;"></div>
+                    
+                    <!-- GIF -->
+                    <img src="imagen/imagen5.jpeg" 
+                         alt="Spirit GIF Animado" 
+                         class="relative z-20 w-72 sm:w-96 lg:w-[450px] h-auto rounded-3xl border-8 border-white shadow-2xl drop-shadow-2xl transform hover:scale-110 transition-all duration-300">
+                    
+                    <!-- Decoración superior con estrellas (MARCO) -->
+                    <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 z-30 text-6xl animate-bounce drop-shadow-lg filter brightness-150">✨</div>
+                    <div class="absolute -top-8 left-1/4 z-30 text-7xl animate-float drop-shadow-lg filter brightness-150 animate-pulse">👑</div>
+                    <div class="absolute -top-8 right-1/4 z-30 text-7xl animate-float-delay drop-shadow-lg filter brightness-150 animate-pulse">⭐</div>
+                    <div class="absolute -top-6 left-0 z-30 text-5xl animate-float drop-shadow-lg filter brightness-150">✨</div>
+                    <div class="absolute -top-6 right-0 z-30 text-5xl animate-float-delay drop-shadow-lg filter brightness-150">✨</div>
+                    
+                    <!-- Decoración inferior con estrellas (MARCO) -->
+                    <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 z-30 text-6xl animate-bounce drop-shadow-lg filter brightness-150" style="animation-delay: 0.3s;">✨</div>
+                    <div class="absolute -bottom-8 left-1/4 z-30 text-7xl animate-float drop-shadow-lg filter brightness-150 animate-pulse">⭐</div>
+                    <div class="absolute -bottom-8 right-1/4 z-30 text-7xl animate-float-delay drop-shadow-lg filter brightness-150 animate-pulse">👑</div>
+                    <div class="absolute -bottom-6 left-0 z-30 text-5xl animate-float drop-shadow-lg filter brightness-150">✨</div>
+                    <div class="absolute -bottom-6 right-0 z-30 text-5xl animate-float-delay drop-shadow-lg filter brightness-150">✨</div>
+                    
+                    <!-- Lados iluminados (MARCO LATERAL) -->
+                    <div class="absolute -left-8 top-1/2 transform -translate-y-1/2 z-30 text-6xl animate-pulse drop-shadow-lg filter brightness-200">💫</div>
+                    <div class="absolute -right-8 top-1/2 transform -translate-y-1/2 z-30 text-6xl animate-pulse drop-shadow-lg filter brightness-200" style="animation-delay: 0.2s;">👑</div>
+                    
+                    <!-- Texto resaltado debajo - AL FRENTE -->
+                    <div class="absolute -bottom-20 left-1/2 transform -translate-x-1/2 z-40 text-center whitespace-nowrap">
+                        <p class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-orange-500 to-red-600 animate-pulse-custom drop-shadow-lg">
+                            🐴 ¡SPIRIT EN ACCIÓN! 🐴
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🎠 CARRUSEL DE IMÁGENES - MUY ANIMADO -->
+            <div class="relative flex justify-center my-12 px-4">
+                <div class="w-full max-w-3xl">
+                    <!-- Título del carrusel -->
+                    
+                    <!-- Contenedor del carrusel -->
+                    <div class="relative bg-gradient-to-br from-amber-100 to-yellow-100 rounded-3xl border-8 border-white shadow-2xl p-4 sm:p-8">
+                        <!-- Fondo decorativo -->
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-yellow-200/50 via-transparent to-orange-200/50 pointer-events-none"></div>
+                        
+                        <!-- Imágenes del carrusel -->
+                        <div class="carousel-container relative overflow-hidden rounded-2xl h-80 sm:h-96 bg-white">
+                            <!-- Imagen 1 -->
+                            <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-500">
+                                <img src="imagen/sprit.jpg" alt="Spirit 1" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 2 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/iagmen6.jpeg" alt="Imagen 2" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 3 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/imagen1.jpeg" alt="Imagen 3" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 4 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/imagen2.jpeg" alt="Imagen 4" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 5 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/imagen3.jpeg" alt="Imagen 5" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 6 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/imagen4.jpeg" alt="Imagen 6" class="w-full h-full object-contain p-4">
+                            </div>
+                            <!-- Imagen 7 -->
+                            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-500">
+                                <img src="imagen/imagen5.jpeg" alt="Imagen 7" class="w-full h-full object-contain p-4">
+                            </div>
+                        </div>
+                        
+                        <!-- Botones de navegación -->
+                        <div class="flex justify-between items-center mt-6 relative z-10">
+                            <!-- Botón anterior -->
+                            <button class="carousel-prev bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300 text-2xl font-bold">
+                                ❮
+                            </button>
+                            
+                            <!-- Indicadores (dots) -->
+                            <div class="flex gap-2 justify-center flex-wrap">
+                                <button class="carousel-dot dot-active w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-500 shadow-lg transition-all duration-300 border-2 border-white" data-index="0"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-yellow-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="1"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-orange-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="2"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-green-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="3"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="4"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-purple-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="5"></button>
+                                <button class="carousel-dot w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-pink-400 shadow-lg transition-all duration-300 border-2 border-white" data-index="6"></button>
+                            </div>
+                            
+                            <!-- Botón siguiente -->
+                            <button class="carousel-next bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300 text-2xl font-bold">
+                                ❯
+                            </button>
+                        </div>
+                        
+                        <!-- Contador de imágenes -->
+                        <div class="text-center mt-4 relative z-10">
+                            <p class="text-lg font-bold text-amber-800">
+                                <span class="carousel-counter">1</span> / 7 fotos
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mensaje divertido -->
+            <div class="bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 p-4 rounded-2xl text-white font-bold text-xl sm:text-2xl mb-6 animate-shake">
+                <i class="fas fa-horse mr-2"></i> 
+                ¡Prepárate para galopar, reír y jugar! 
+                <i class="fas fa-hat-cowboy ml-2"></i>
+            </div>
+        </div>
+
+        <!-- Sección de información con diseño tipo tarjetas infantiles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 sm:p-8">
+            
+            <!-- Tarjeta 1: Fecha y hora (más animada) -->
+            <div class="info-card bg-gradient-to-br from-red-100 to-yellow-100 rounded-3xl p-6 border-4 border-red-300 shadow-xl transform hover:scale-105 transition-all duration-300 animate-slide-in-left">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="text-6xl animate-bounce">📅</div>
+                    <h3 class="text-3xl font-bold text-red-600">¡El Gran Día!</h3>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-2xl flex items-center gap-4 shadow-md">
+                        <i class="fas fa-calendar-alt text-4xl text-red-500 animate-pulse"></i>
+                        <div>
+                            <p class="font-bold text-gray-600">SÁBADO</p>
+                            <p class="text-3xl font-black text-red-600">4 ABRIL</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl flex items-center gap-4 shadow-md">
+                        <i class="fas fa-clock text-4xl text-yellow-500 animate-spin-slow"></i>
+                        <div>
+                            <p class="font-bold text-gray-600">DESDE LAS</p>
+                            <p class="text-3xl font-black text-yellow-600">7:00 PM</p>
+                            <p class="text-sm text-gray-500">¡No llegues tarde, hay sorpresas!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 2: Lugar (con mapa interactivo simulado) -->
+            <div class="info-card bg-gradient-to-br from-green-100 to-blue-100 rounded-3xl p-6 border-4 border-green-300 shadow-xl transform hover:scale-105 transition-all duration-300 animate-slide-in-right">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="text-6xl animate-bounce">📍</div>
+                    <h3 class="text-3xl font-bold text-green-600">El Escondite</h3>
+                </div>
+                
+                <div class="bg-white p-4 rounded-2xl shadow-md mb-4">
+                    <p class="text-2xl font-bold text-green-700">Reyna Farge 175</p>
+                    <p class="text-xl text-gray-600">Media cuadra del BCP de Sucre</p>
+                    <div class="flex items-center gap-2 mt-2 text-yellow-600">
+                        <i class="fas fa-map-signs"></i>
+                        <p class="text-sm">¡Referencia: Casa amarilla con globos!</p>
+                    </div>
+                </div>
+                
+                <!-- DECORACIÓN VISUAL DEL LUGAR -->
+                <div class="relative group bg-gradient-to-br from-yellow-100 to-amber-100 rounded-2xl border-4 border-white shadow-lg p-4">
+                    <div class="flex items-center justify-around text-5xl animate-bounce">
+                        <span>🌵</span>
+                        <span class="animate-float">🏠</span>
+                        <span>🌵</span>
+                    </div>
+                    <p class="text-center text-lg font-bold text-amber-800 mt-3">¡Zona Salvaje del Oeste!</p>
+                    <div class="absolute -top-3 -right-3 text-4xl animate-bounce">📍</div>
+                    <div class="absolute -bottom-3 -left-3 text-4xl animate-float">🎈</div>
+                </div>
+                
+            <!-- Indicador divertido -->
+                <div class="mt-4 bg-yellow-200 p-2 rounded-full text-center animate-pulse-custom">
+                    <p class="text-sm font-bold">🚗 Fácil de encontrar - ¡Sigue los globos!</p>
+                </div>
+            </div>
+            
+            <!-- NUEVA SECCIÓN: Galería de emojis animados relacionados a Spirit -->
+            <div class="md:col-span-2 relative bg-gradient-to-r from-yellow-100 via-orange-100 to-amber-100 rounded-3xl p-6 border-4 border-yellow-300 shadow-xl">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 rounded-full animate-pulse"></div>
+                
+                <h3 class="text-2xl sm:text-3xl font-bold text-center text-amber-800 mb-4 animate-bounce">
+                    ¡ACOMPAÑANTES ESPECIALES! 🌟
+                </h3>
+                
+                <div class="grid grid-cols-4 sm:grid-cols-6 gap-3 justify-items-center">
+                    <div class="text-5xl animate-float animate-zoom-in-soft">🐴</div>
+                    <div class="text-5xl animate-float-delay animate-zoom-in-soft" style="animation-delay: 0.1s;">🐎</div>
+                    <div class="text-5xl animate-spin-slow animate-zoom-in-soft" style="animation-delay: 0.2s;">✨</div>
+                    <div class="text-5xl animate-bounce animate-zoom-in-soft" style="animation-delay: 0.3s;">🌟</div>
+                    <div class="text-5xl animate-float animate-zoom-in-soft" style="animation-delay: 0.4s;">🎪</div>
+                    <div class="text-5xl animate-pulse-custom animate-zoom-in-soft" style="animation-delay: 0.5s;">💫</div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 4: Dress code y confirmación -->
+            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-amber-200 to-orange-200 rounded-3xl p-6 border-4 border-amber-400 shadow-xl animate-slide-in-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="text-5xl animate-float">👢</div>
+                        <h4 class="text-2xl font-bold text-amber-800">¡Vístete vaquero!</h4>
+                    </div>
+                    <p class="text-lg">Botas, sombrero y tu mejor sonrisa 🤠</p>
+                    <div class="mt-4 flex gap-2 justify-center">
+                        <span class="bg-amber-600 text-white px-4 py-2 rounded-full text-sm">🪢 Pañuelo</span>
+                        <span class="bg-amber-600 text-white px-4 py-2 rounded-full text-sm">⭐ Chaparreras</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-200 to-teal-200 rounded-3xl p-6 border-4 border-green-400 shadow-xl animate-slide-in-right">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="text-5xl animate-pulse">📱</div>
+                        <h4 class="text-2xl font-bold text-green-800">No faltes!</h4>
+                    </div>
+                    <p class="text-lg mb-3">contamos contigo</p>
+                    <a href="https://wa.me/51994734555?text=Confirmo%20mi%20presencia%20para%20celebrar%20los%202%20años%20de%20MATTHEW" class="block bg-green-500 text-white text-center p-4 rounded-2xl text-xl font-bold hover:bg-green-600 transition-all transform hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2"></i> CONFIRMAR ASISTENCIA
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pie de página SÚPER ANIMADO -->
+        <div class="relative bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 p-6 text-center overflow-hidden">
+            <!-- Elementos decorativos animados -->
+            <div class="absolute left-0 top-0 text-6xl animate-run">🐎</div>
+            <div class="absolute right-0 top-0 text-6xl animate-run-reverse">🐎</div>
+            <div class="absolute left-0 bottom-0 text-6xl animate-run">🐎</div>
+            <div class="absolute right-0 bottom-0 text-6xl animate-run-reverse">🐎</div>
+            
+            <p class="relative text-3xl sm:text-4xl font-black text-white drop-shadow-lg animate-pulse-custom">
+                ¡TE ESPERAMOS PARA GALOPAR!
+            </p>
+            <p class="relative text-2xl text-white mt-2 animate-bounce-in">
+                Matthew 🎂
+            </p>
+            <p class="relative text-2xl text-white mt-2 animate-bounce-in">
+                🎂 2 añitos 🎂
+            </p>
+            
+            <!-- DECORACIÓN MEJORADA CON EMOJIS ANIMADOS -->
+            <div class="relative flex justify-center gap-4 mt-4 flex-wrap">
+                <div class="text-4xl animate-float">🐴</div>
+                <div class="text-4xl animate-float-delay">🎈</div>
+                <div class="text-4xl animate-float">🎂</div>
+                <div class="text-4xl animate-float-delay">🤠</div>
+                <div class="text-4xl animate-spin-slow">⭐</div>
+                <div class="text-4xl animate-bounce">🎪</div>
+            </div>
+        </div>
+        
+        <!-- Confeti animado (CSS puro) -->
+        <div class="confetti"></div>
+        <div class="confetti confetti-2"></div>
+        <div class="confetti confetti-3"></div>
+    </div>
+    
+    <!-- Notitas flotantes laterales -->
+    <div class="fixed left-2 top-1/2 transform -translate-y-1/2 hidden lg:block">
+        <div class="bg-red-400 text-white p-4 rounded-full shadow-lg animate-float mb-4">🎈</div>
+        <div class="bg-yellow-400 text-white p-4 rounded-full shadow-lg animate-float-delay mb-4">🎪</div>
+        <div class="bg-green-400 text-white p-4 rounded-full shadow-lg animate-float">🐴</div>
+    </div>
+    
+    <div class="fixed right-2 top-1/2 transform -translate-y-1/2 hidden lg:block">
+        <div class="bg-purple-400 text-white p-4 rounded-full shadow-lg animate-float mb-4">🎂</div>
+        <div class="bg-pink-400 text-white p-4 rounded-full shadow-lg animate-float-delay mb-4">⭐</div>
+        <div class="bg-blue-400 text-white p-4 rounded-full shadow-lg animate-float">🤠</div>
+    </div>
+    
+    <!-- JavaScript para el carrusel -->
+    <script>
+        const totalSlides = 7;
+        let currentSlide = 0;
+        
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const counter = document.querySelector('.carousel-counter');
+        
+        function showSlide(index) {
+            // Asegurar que el índice está dentro del rango
+            if (index >= totalSlides) currentSlide = 0;
+            if (index < 0) currentSlide = totalSlides - 1;
+            
+            // Ocultar todas las slides
+            slides.forEach(slide => {
+                slide.classList.remove('opacity-100');
+                slide.classList.add('opacity-0');
+            });
+            
+            // Mostrar la slide actual
+            slides[currentSlide].classList.remove('opacity-0');
+            slides[currentSlide].classList.add('opacity-100');
+            
+            // Actualizar los dots
+            dots.forEach((dot, index) => {
+                dot.classList.remove('dot-active');
+                dot.classList.add('bg-yellow-400');
+            });
+            dots[currentSlide].classList.add('dot-active');
+            dots[currentSlide].classList.remove('bg-yellow-400');
+            
+            // Actualizar contador
+            counter.textContent = currentSlide + 1;
+        }
+        
+        // Botón siguiente
+        document.querySelector('.carousel-next').addEventListener('click', () => {
+            currentSlide++;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            showSlide(currentSlide);
+        });
+        
+        // Botón anterior
+        document.querySelector('.carousel-prev').addEventListener('click', () => {
+            currentSlide--;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        });
+        
+        // Dots clickeables
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Auto avanzar cada 8 segundos
+        setInterval(() => {
+            currentSlide++;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            showSlide(currentSlide);
+        }, 8000);
+        
+        // Inicializar
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

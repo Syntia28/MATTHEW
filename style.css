@@ -1,0 +1,603 @@
+/* Estilos personalizados - Versión SÚPER ANIMADA */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap');
+
+* {
+    font-family: 'Comic Neue', cursive;
+}
+
+h1,
+h2,
+h3,
+.font-fredoka {
+    font-family: 'Fredoka One', cursive;
+}
+
+/* ANIMACIONES DIVERTIDAS */
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-delay {
+    animation: float 3s ease-in-out 1.5s infinite;
+}
+
+.animate-float-slow {
+    animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-gallop {
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.animate-bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 10s linear infinite;
+}
+
+@keyframes pulse-custom {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-pulse-custom {
+    animation: pulse-custom 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(10deg) scale(1.1);
+    }
+
+    75% {
+        transform: rotate(-10deg) scale(1.1);
+    }
+}
+
+.animate-wave {
+    animation: wave 1.5s ease-in-out infinite;
+}
+
+.animate-wave-delay {
+    animation: wave 1.5s ease-in-out 0.5s infinite;
+}
+
+@keyframes gallop {
+    0% {
+        transform: translateX(0) scaleX(1);
+    }
+
+    25% {
+        transform: translateX(10px) scaleX(1.1);
+    }
+
+    50% {
+        transform: translateX(20px) scaleX(1);
+    }
+
+    75% {
+        transform: translateX(10px) scaleX(0.9);
+    }
+
+    100% {
+        transform: translateX(0) scaleX(1);
+    }
+}
+
+.animate-gallop {
+    animation: gallop 2s ease-in-out infinite;
+}
+
+.animate-gallop-reverse {
+    animation: gallop 2s ease-in-out reverse infinite;
+}
+
+@keyframes run {
+    0% {
+        transform: translateX(-100%) scaleX(1);
+    }
+
+    50% {
+        transform: translateX(0) scaleX(1.2);
+    }
+
+    100% {
+        transform: translateX(100%) scaleX(1);
+    }
+}
+
+.animate-run {
+    animation: run 8s linear infinite;
+}
+
+.animate-run-reverse {
+    animation: run 8s linear reverse infinite;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(2deg);
+    }
+
+    75% {
+        transform: rotate(-2deg);
+    }
+}
+
+.animate-shake {
+    animation: shake 3s ease-in-out infinite;
+}
+
+@keyframes walk {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+
+    25% {
+        transform: translateX(20px) translateY(-5px);
+    }
+
+    50% {
+        transform: translateX(40px) translateY(0);
+    }
+
+    75% {
+        transform: translateX(20px) translateY(5px);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+}
+
+.animate-walk {
+    animation: walk 10s linear infinite;
+}
+
+.animate-walk-delay {
+    animation: walk 10s linear 5s infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-down {
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+
+    70% {
+        transform: scale(0.9);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-bounce-in {
+    animation: bounceIn 1s ease-out;
+}
+
+/* Nubes animadas */
+.cloud {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.5;
+    animation: floatCloud 20s linear infinite;
+}
+
+.cloud-1 {
+    top: 10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.cloud-2 {
+    top: 30%;
+    left: -15%;
+    animation-delay: 5s;
+    font-size: 5rem;
+}
+
+.cloud-3 {
+    top: 60%;
+    left: -20%;
+    animation-delay: 2s;
+    font-size: 3.5rem;
+}
+
+.cloud-4 {
+    top: 80%;
+    left: -5%;
+    animation-delay: 8s;
+    font-size: 4.5rem;
+}
+
+@keyframes floatCloud {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+@keyframes sky {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-sky {
+    animation: sky 15s ease infinite;
+    background-size: 200% 200%;
+}
+
+/* Confeti animado */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0.6;
+    animation: confetti 5s ease-in infinite;
+}
+
+.confetti-2 {
+    left: 20%;
+    background-color: #ff0;
+    animation-delay: 1s;
+}
+
+.confetti-3 {
+    left: 80%;
+    background-color: #0ff;
+    animation-delay: 2s;
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(1000%) rotate(720deg);
+    }
+}
+
+/* Efectos hover para imágenes */
+img {
+    transition: all 0.5s ease;
+    border-radius: 20px;
+}
+
+img:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.1) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.3));
+}
+
+/* =========== NUEVAS ANIMACIONES IMPACTANTES =========== */
+
+/* Brillo pulsante en imágenes de Spirit */
+@keyframes glow-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(255, 200, 0, 0.8)) drop-shadow(0 0 25px rgba(255, 150, 0, 0.6));
+    }
+}
+
+.spirit-main-image {
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Movimiento elegante de Spirit */
+@keyframes elegant-gallop {
+    0%, 100% {
+        transform: translateY(0px) scaleX(1);
+    }
+    25% {
+        transform: translateY(-15px) scaleX(1.02);
+    }
+    50% {
+        transform: translateY(-25px) scaleX(1.05);
+    }
+    75% {
+        transform: translateY(-10px) scaleX(1.02);
+    }
+}
+
+.animate-float-gallop {
+    animation: elegant-gallop 2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite !important;
+}
+
+/* Destello de estrellas */
+@keyframes twinkle-star {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+.star-twinkle {
+    animation: twinkle-star 1.5s ease-in-out infinite;
+}
+
+/* Efecto de giro para emojis decorativos */
+@keyframes spin-bounce {
+    0%, 100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    25% {
+        transform: rotate(90deg) translateY(-8px);
+    }
+    50% {
+        transform: rotate(180deg) translateY(0);
+    }
+    75% {
+        transform: rotate(270deg) translateY(-8px);
+    }
+}
+
+.animate-spin-bounce {
+    animation: spin-bounce 2s ease-in-out infinite;
+}
+
+/* Onda suave */
+@keyframes wave-smooth {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.animate-wave-smooth {
+    animation: wave-smooth 1.2s ease-in-out infinite;
+}
+
+/* Efecto de vibración festiva */
+@keyframes festive-shake {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-5px) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(5px) rotate(1deg);
+    }
+}
+
+.animate-festive-shake {
+    animation: festive-shake 0.5s ease-in-out infinite;
+}
+
+/* Rebote suave para elementos */
+@keyframes soft-bounce {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-soft-bounce {
+    animation: soft-bounce 1.5s ease-in-out infinite;
+}
+
+/* Movimiento ondulante */
+@keyframes wave-motion {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(-8px) translateY(-4px);
+    }
+    50% {
+        transform: translateX(0) translateY(-8px);
+    }
+    75% {
+        transform: translateX(8px) translateY(-4px);
+    }
+}
+
+.animate-wave-motion {
+    animation: wave-motion 2s ease-in-out infinite;
+}
+
+/* Zoom in delicado */
+@keyframes zoom-in-soft {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.animate-zoom-in-soft {
+    animation: zoom-in-soft 0.8s ease-out;
+}
+
+/* Tarjetas con efecto de cristal */
+.info-card {
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .cloud {
+        font-size: 3rem;
+    }
+
+    .animate-gallop,
+    .animate-gallop-reverse {
+        animation-duration: 1s;
+    }
+}
